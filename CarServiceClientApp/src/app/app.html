@@ -1,1 +1,8 @@
+<app-navbar />
 <router-outlet />
+<app-notification-modal
+  [open]="notifications.current() !== null"
+  [type]="notifications.current()?.type ?? 'error'"
+  [message]="notifications.current()?.message ?? ''"
+  [title]="notifications.current()?.title ?? ''"
+  (dismissed)="notifications.dismiss()" />

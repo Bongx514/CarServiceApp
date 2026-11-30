@@ -1,0 +1,119 @@
+.notification-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(15 23 42 / 48%);
+  backdrop-filter: blur(4px);
+}
+
+.notification-dialog {
+  position: relative;
+  width: min(100%, 27rem);
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  background: #fff;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgb(15 23 42 / 20%);
+  animation: notification-enter 160ms ease-out;
+}
+
+.notification-close {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.625rem;
+  color: #64748b;
+  transition: background-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+  }
+}
+
+.notification-icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.5rem;
+}
+
+.notification-dialog.error .notification-icon {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.notification-dialog.success .notification-icon {
+  background: #f0fdfa;
+  color: #0d9488;
+}
+
+.notification-dialog h2 {
+  margin-top: 1.25rem;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.notification-dialog p {
+  margin-top: 0.5rem;
+  color: #64748b;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-action {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-radius: 0.75rem;
+  background: #0d9488;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: #0f766e;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes notification-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-dialog {
+    animation: none;
+  }
+}

@@ -1,0 +1,44 @@
+@if (open) {
+  <div class="notification-backdrop" (click)="dismiss()" (keydown.escape)="dismiss()">
+    <section
+      class="notification-dialog"
+      [class.error]="type === 'error'"
+      [class.success]="type === 'success'"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="notification-title"
+      aria-describedby="notification-message"
+      (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="notification-close"
+        aria-label="Close notification"
+        (click)="dismiss()">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="notification-icon" aria-hidden="true">
+        @if (type === 'success') {
+          <i class="fa-solid fa-check"></i>
+        } @else {
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        }
+      </div>
+
+      <h2 id="notification-title">
+        @if (title) {
+          {{ title }}
+        } @else if (type === 'success') {
+          Success
+        } @else {
+          Something went wrong
+        }
+      </h2>
+      <p id="notification-message">{{ message }}</p>
+
+      <button type="button" class="notification-action" (click)="dismiss()">
+        Okay
+      </button>
+    </section>
+  </div>
+}

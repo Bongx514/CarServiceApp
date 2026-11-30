@@ -1,0 +1,24 @@
+.primary-navigation {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.75rem;
+}
+
+.primary-navigation.is-open {
+  display: flex;
+}
+
+@media (min-width: 64rem) {
+  .primary-navigation {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    border-top: 0;
+    padding-top: 0;
+  }
+}
