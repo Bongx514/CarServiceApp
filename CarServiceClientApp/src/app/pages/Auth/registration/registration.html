@@ -1,1 +1,172 @@
-<p>registration works!</p>
+@if (isLoading()) {
+  <app-page-loader message="Creating your account..." />
+}
+
+<main class="min-h-screen bg-white lg:grid lg:grid-cols-2">
+  <section class="relative hidden overflow-hidden bg-gradient-to-br from-teal-800 via-teal-700 to-slate-900 p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
+    <div>
+      <a routerLink="/" class="inline-flex items-center gap-3">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-teal-700">
+          <i class="fa-solid fa-car-side text-xl"></i>
+        </span>
+        <span>
+          <span class="block font-bold">Car Service Manager</span>
+          <span class="mt-0.5 block text-xs text-teal-100">Your vehicle, your records.</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="relative z-10 max-w-xl">
+      <p class="text-sm font-semibold uppercase tracking-widest text-teal-200">Get started</p>
+      <h1 class="mt-4 text-4xl font-bold leading-tight xl:text-5xl">
+        A simpler way to stay on top of maintenance.
+      </h1>
+      <p class="mt-6 max-w-lg leading-7 text-teal-50/90">
+        Create your account to keep your service history and maintenance plans together.
+      </p>
+
+      <div class="mt-10 space-y-5">
+        <div class="flex items-center gap-4">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-teal-100">
+            <i class="fa-solid fa-clipboard-list"></i>
+          </span>
+          <p class="text-sm text-teal-50">Keep service records organised.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-teal-100">
+            <i class="fa-solid fa-calendar-check"></i>
+          </span>
+          <p class="text-sm text-teal-50">Plan upcoming maintenance.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-xs text-teal-100/70">© {{ currentYear }} Car Service Manager</p>
+  </section>
+
+  <section class="flex min-h-screen flex-col justify-center px-5 py-10 sm:px-10 lg:px-12 xl:px-20">
+    <div class="mx-auto w-full max-w-md">
+      <div class="mb-8 lg:hidden">
+        <a routerLink="/" class="flex items-center gap-3">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white">
+            <i class="fa-solid fa-car-side text-lg"></i>
+          </span>
+          <span>
+            <span class="block text-base font-bold text-slate-900">Car Service Manager</span>
+            <span class="block text-xs text-slate-500">Your vehicle, your records.</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="mb-8">
+        <a routerLink="/" class="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-teal-700">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          Back to home
+        </a>
+        <p class="mt-5 text-sm font-semibold text-teal-700">YOUR ACCOUNT</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Create your account</h2>
+        <p class="mt-3 text-sm leading-6 text-slate-500">
+          Enter your details to get started with Car Service Manager.
+        </p>
+      </div>
+
+      <form (ngSubmit)="onSubmit(registrationForm)" #registrationForm="ngForm" class="space-y-4">
+        <div>
+          <label for="userName" class="mb-2 block text-sm font-semibold text-slate-700">Username</label>
+          <input
+            id="userName"
+            name="userName"
+            type="text"
+            [(ngModel)]="userName"
+            autocomplete="username"
+            placeholder="Choose a username"
+            required
+            class="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
+          />
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="firstName" class="mb-2 block text-sm font-semibold text-slate-700">First name</label>
+            <input
+              id="firstName"
+              name="firstName"
+              type="text"
+              [(ngModel)]="firstName"
+              autocomplete="given-name"
+              placeholder="First name"
+              required
+              class="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
+            />
+          </div>
+          <div>
+            <label for="lastName" class="mb-2 block text-sm font-semibold text-slate-700">Last name</label>
+            <input
+              id="lastName"
+              name="lastName"
+              type="text"
+              [(ngModel)]="lastName"
+              autocomplete="family-name"
+              placeholder="Last name"
+              required
+              class="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="userEmail" class="mb-2 block text-sm font-semibold text-slate-700">Email address</label>
+          <input
+            id="userEmail"
+            name="userEmail"
+            type="email"
+            [(ngModel)]="userEmail"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+            email
+            class="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="mb-2 block text-sm font-semibold text-slate-700">Password</label>
+          <div class="relative">
+            <input
+              id="password"
+              name="password"
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              autocomplete="new-password"
+              placeholder="Create a password"
+              required
+              class="block w-full rounded-xl border border-slate-300 bg-white py-3 pl-4 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
+            />
+            <button
+              type="button"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+              class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition hover:text-teal-600">
+              <i class="fa-regular" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="isLoading()"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-600/20 transition hover:bg-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-500/20 disabled:cursor-not-allowed disabled:opacity-60">
+          Create account
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+
+      <p class="mt-8 text-center text-sm text-slate-600">
+        Already have an account?
+        <a routerLink="/login" class="font-semibold text-teal-700 transition hover:text-teal-800 hover:underline">
+          Sign in
+        </a>
+      </p>
+    </div>
+  </section>
+</main>
