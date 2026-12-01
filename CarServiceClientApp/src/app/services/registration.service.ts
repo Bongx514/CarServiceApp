@@ -9,7 +9,7 @@ import { RegistrationRequest } from '../models/registration-request.model';
 })
 export class RegistrationService {
   private readonly http = inject(HttpClient);
-  private readonly endpoint = 'http://localhost:8080/api/Registration';
+  private readonly endpoint = 'http://localhost:5090/api/Registration';
 
   register(request: RegistrationRequest): Observable<unknown> {
     return this.http.post<unknown>(this.endpoint, request);

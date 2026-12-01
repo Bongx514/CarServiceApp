@@ -1,69 +1,68 @@
 <!-- Navbar -->
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
   <nav
-    class="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-4 lg:flex lg:items-center lg:justify-between lg:px-8"
+    class="navbar-layout mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-4 lg:px-8"
     (keydown.escape)="closeMenu()">
-    <div class="flex items-center justify-between gap-3">
-      <a routerLink="/" (click)="closeMenu()" class="flex min-w-0 items-center gap-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white sm:h-11 sm:w-11">
-          <i class="fa-solid fa-car-side text-lg sm:text-xl"></i>
-        </div>
-        <div class="min-w-0">
-          <h1 class="truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl">AutoCare</h1>
-          <p class="hidden text-xs text-slate-500 sm:block">Vehicle Maintenance Manager</p>
-        </div>
-      </a>
+    <a routerLink="/" (click)="closeMenu()" class="navbar-brand flex min-w-0 items-center gap-3">
+      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white sm:h-11 sm:w-11">
+        <i class="fa-solid fa-car-side text-lg sm:text-xl"></i>
+      </div>
+      <div class="min-w-0">
+        <h1 class="truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl">AutoCare</h1>
+        <p class="hidden text-xs text-slate-500 sm:block">Vehicle Maintenance Manager</p>
+      </div>
+    </a>
 
-      <button
-        type="button"
-        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 lg:hidden"
-        aria-controls="primary-navigation"
-        [attr.aria-expanded]="menuOpen()"
-        [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
-        (click)="toggleMenu()">
-        <i class="fa-solid" [class.fa-xmark]="menuOpen()" [class.fa-bars]="!menuOpen()"></i>
-      </button>
-    </div>
-
-    <div
-      id="primary-navigation"
-      class="primary-navigation"
-      [class.is-open]="menuOpen()">
-      @if (auth.isAuthenticated()) {
-        <span class="px-3 py-2 text-sm font-medium text-slate-600 lg:hidden">
-          {{ auth.currentUser()?.firstName || auth.currentUser()?.username || 'Account' }}
-        </span>
+    @if (auth.isAuthenticated()) {
+      <div
+        id="primary-navigation"
+        class="primary-navigation"
+        [class.is-open]="menuOpen()">
         <a
           routerLink="/my-vehicles"
           (click)="closeMenu()"
           class="flex items-center rounded-lg px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-teal-700 lg:px-4 lg:py-2.5">
           My Vehicles
         </a>
-        <span class="hidden text-sm font-medium text-slate-600 lg:inline">
-          {{ auth.currentUser()?.firstName || auth.currentUser()?.username || 'Account' }}
-        </span>
+      </div>
+    }
+
+    <div class="navbar-actions flex shrink-0 items-center justify-end gap-2">
+      @if (auth.isAuthenticated()) {
         <button
           type="button"
-          (click)="logout()"
-          class="w-full rounded-lg bg-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 lg:w-auto lg:py-2.5">
-          Logout
+          class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+          aria-controls="user-sidebar"
+          [attr.aria-expanded]="userSidebarOpen()"
+          [attr.aria-label]="userSidebarOpen() ? 'Close account sidebar' : 'Open account sidebar'"
+          (click)="toggleUserSidebar()">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 lg:hidden"
+          aria-controls="primary-navigation"
+          [attr.aria-expanded]="menuOpen()"
+          [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+          (click)="toggleMenu()">
+          <i class="fa-solid" [class.fa-xmark]="menuOpen()" [class.fa-bars]="!menuOpen()"></i>
         </button>
       } @else {
         <a
           routerLink="/login"
           (click)="closeMenu()"
-          class="flex items-center rounded-lg px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-teal-700 lg:px-4 lg:py-2.5">
+          class="inline-flex items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-teal-700">
           Login
         </a>
         <a
           routerLink="/register"
           (click)="closeMenu()"
-          class="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 lg:py-2.5">
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700">
           Register
           <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
       }
     </div>
-
   </nav>
 </header>
+<app-user-sidebar [open]="userSidebarOpen()" (closed)="closeUserSidebar()" />

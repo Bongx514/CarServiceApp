@@ -46,7 +46,7 @@ export class Registration {
       userName: this.userName.trim(),
       firstName: this.firstName.trim(),
       lastName: this.lastName.trim(),
-      roleID: 0,
+      roleID: 1,
       userEmail: this.userEmail.trim(),
       password: this.password,
     };

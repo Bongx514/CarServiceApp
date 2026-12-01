@@ -1,0 +1,71 @@
+<div class="user-sidebar-layer" [class.is-open]="open()">
+  <button
+    type="button"
+    class="user-sidebar-backdrop"
+    tabindex="-1"
+    aria-label="Close account sidebar"
+    [attr.aria-hidden]="!open()"
+    (click)="close()">
+  </button>
+
+  <aside
+    id="user-sidebar"
+    class="user-sidebar-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="user-sidebar-title"
+    [attr.aria-hidden]="!open()">
+    <div class="user-sidebar-header">
+      <div>
+        <p class="user-sidebar-eyebrow">Your account</p>
+        <h2 id="user-sidebar-title">Profile</h2>
+      </div>
+      <button
+        type="button"
+        class="user-sidebar-close"
+        aria-label="Close account sidebar"
+        (click)="close()">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="user-sidebar-profile">
+      <div class="user-sidebar-avatar" aria-hidden="true">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <div class="min-w-0">
+        <h3>{{ displayName() }}</h3>
+        @if (auth.currentUser()?.email) {
+          <p>{{ auth.currentUser()?.email }}</p>
+        } @else if (auth.currentUser()?.username) {
+          <p>{{ auth.currentUser()?.username }}</p>
+        }
+      </div>
+    </div>
+
+    <nav aria-label="Account navigation" class="user-sidebar-navigation">
+      <a routerLink="/profile" (click)="close()">
+        <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+        <span>My Profile</span>
+        <i class="fa-solid fa-chevron-right user-sidebar-chevron" aria-hidden="true"></i>
+      </a>
+      <a routerLink="/settings" (click)="close()">
+        <i class="fa-solid fa-gear" aria-hidden="true"></i>
+        <span>Settings</span>
+        <i class="fa-solid fa-chevron-right user-sidebar-chevron" aria-hidden="true"></i>
+      </a>
+      <a routerLink="/security" (click)="close()">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <span>Security</span>
+        <i class="fa-solid fa-chevron-right user-sidebar-chevron" aria-hidden="true"></i>
+      </a>
+    </nav>
+
+    <div class="user-sidebar-footer">
+      <button type="button" class="user-sidebar-logout" (click)="logout()">
+        <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+        Sign out
+      </button>
+    </div>
+  </aside>
+</div>
